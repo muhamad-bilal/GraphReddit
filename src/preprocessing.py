@@ -1,8 +1,3 @@
-"""
-Data Preprocessing and Feature Engineering
-Performs sentiment analysis, calculates metrics, and prepares data for analysis
-"""
-
 import pandas as pd
 import numpy as np
 from pathlib import Path
@@ -16,7 +11,6 @@ logger = logging.getLogger(__name__)
 
 
 class DataPreprocessor:
-    """Preprocesses data and engineers features"""
     
     def __init__(self, processed_data_dir='data/processed'):
         """Initialize preprocessor"""
@@ -24,7 +18,6 @@ class DataPreprocessor:
         self.sentiment_analyzer = SentimentIntensityAnalyzer()
         
     def load_processed_data(self):
-        """Load processed data from CSV files"""
         logger.info("Loading processed data...")
         
         posts_df = pd.read_csv(self.processed_dir / 'posts.csv')
@@ -40,15 +33,7 @@ class DataPreprocessor:
         }
     
     def analyze_sentiment(self, text):
-        """
-        Analyze sentiment of text using VADER
-        
-        Args:
-            text: Text to analyze
-        
-        Returns:
-            Dictionary with sentiment scores
-        """
+      
         if not text or pd.isna(text):
             return {
                 'sentiment_neg': 0.0,
@@ -67,17 +52,7 @@ class DataPreprocessor:
         }
     
     def calculate_engagement_rate(self, score, num_comments, time_hours):
-        """
-        Calculate engagement rate (interactions per hour)
-        
-        Args:
-            score: Post score
-            num_comments: Number of comments
-            time_hours: Hours since posting
-        
-        Returns:
-            Engagement rate
-        """
+       
         if time_hours <= 0:
             time_hours = 0.1  # Avoid division by zero
         
@@ -85,15 +60,7 @@ class DataPreprocessor:
         return total_interactions / time_hours
     
     def detect_bot_account(self, user_row):
-        """
-        Simple heuristic to detect potential bot accounts
-        
-        Args:
-            user_row: User data row
-        
-        Returns:
-            Boolean indicating if likely a bot
-        """
+    
         # Simple heuristics
         username = user_row.get('username', '').lower()
         account_age = user_row.get('account_age_days', 0)
@@ -117,16 +84,7 @@ class DataPreprocessor:
         return is_bot
     
     def extract_topics_simple(self, text, top_n=3):
-        """
-        Simple topic extraction using word frequency
-        
-        Args:
-            text: Text to extract topics from
-            top_n: Number of top words to return
-        
-        Returns:
-            List of topic keywords
-        """
+    
         if not text or pd.isna(text):
             return []
         
@@ -150,15 +108,7 @@ class DataPreprocessor:
         return [word for word, count in sorted_words[:top_n]]
     
     def preprocess_posts(self, posts_df):
-        """
-        Preprocess posts: add sentiment, engagement metrics, topics
-        
-        Args:
-            posts_df: Posts DataFrame
-        
-        Returns:
-            Enhanced posts DataFrame
-        """
+     
         logger.info("Preprocessing posts...")
         
         # Sentiment analysis
@@ -206,15 +156,7 @@ class DataPreprocessor:
         return posts_df
     
     def preprocess_comments(self, comments_df):
-        """
-        Preprocess comments: add sentiment and metrics
-        
-        Args:
-            comments_df: Comments DataFrame
-        
-        Returns:
-            Enhanced comments DataFrame
-        """
+   
         logger.info("Preprocessing comments...")
         
         # Sentiment analysis
@@ -241,17 +183,7 @@ class DataPreprocessor:
         return comments_df
     
     def preprocess_users(self, users_df, posts_df, comments_df):
-        """
-        Preprocess users: add activity metrics and bot detection
-        
-        Args:
-            users_df: Users DataFrame
-            posts_df: Posts DataFrame
-            comments_df: Comments DataFrame
-        
-        Returns:
-            Enhanced users DataFrame
-        """
+      
         logger.info("Preprocessing users...")
         
         # Count user activity
@@ -292,17 +224,7 @@ class DataPreprocessor:
         return users_df
     
     def preprocess_subreddits(self, subreddits_df, posts_df, comments_df):
-        """
-        Preprocess subreddits: add aggregate metrics
-        
-        Args:
-            subreddits_df: Subreddits DataFrame
-            posts_df: Posts DataFrame
-            comments_df: Comments DataFrame
-        
-        Returns:
-            Enhanced subreddits DataFrame
-        """
+       
         logger.info("Preprocessing subreddits...")
         
         # Aggregate metrics per subreddit
@@ -334,12 +256,7 @@ class DataPreprocessor:
         return subreddits_df
     
     def preprocess_all(self):
-        """
-        Main preprocessing pipeline
-        
-        Returns:
-            Dictionary with preprocessed DataFrames
-        """
+       
         # Load data
         data = self.load_processed_data()
         

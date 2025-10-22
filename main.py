@@ -1,14 +1,8 @@
-"""
-Main Orchestration Script
-Runs the complete Reddit Graph Analytics pipeline
-"""
-
 import argparse
 import sys
 from pathlib import Path
 import logging
 
-# Add src to path
 sys.path.insert(0, str(Path(__file__).parent / 'src'))
 
 from data_collection import RedditCollector
@@ -32,20 +26,16 @@ logger = logging.getLogger(__name__)
 
 
 def print_banner():
-    """Print project banner"""
+  
     banner = """
-    ╔══════════════════════════════════════════════════════════════╗
-    ║                                                              ║
-    ║          REDDIT GRAPH ANALYTICS PLATFORM                     ║
-    ║          Real-time Social Network Analysis                   ║
-    ║                                                              ║
-    ╚══════════════════════════════════════════════════════════════╝
+    REDDIT GRAPH ANALYTICS PLATFORM                     
+    Real-time Social Network Analysis                   
     """
     print(banner)
 
 
 def run_data_collection():
-    """Step 1: Collect Reddit data"""
+    """Collect Reddit data"""
     print("\n" + "="*60)
     print("STEP 1: DATA COLLECTION")
     print("="*60)
@@ -53,11 +43,11 @@ def run_data_collection():
     collector = RedditCollector()
     collector.collect_batch_data()
     
-    print("✓ Data collection complete!")
+    print("Data collection doen")
 
 
 def run_data_ingestion():
-    """Step 2: Ingest and clean data"""
+    """cleaning data"""
     print("\n" + "="*60)
     print("STEP 2: DATA INGESTION & CLEANING")
     print("="*60)
@@ -69,7 +59,7 @@ def run_data_ingestion():
 
 
 def run_preprocessing():
-    """Step 3: Preprocess data"""
+    """Preprocessing """
     print("\n" + "="*60)
     print("STEP 3: DATA PREPROCESSING")
     print("="*60)
@@ -77,14 +67,14 @@ def run_preprocessing():
     preprocessor = DataPreprocessor()
     data = preprocessor.preprocess_all()
     
-    print("✓ Preprocessing complete!")
+    print("Preprocessing complete!")
     print(f"  - Sentiment analysis done")
     print(f"  - Engagement metrics calculated")
     print(f"  - User types classified")
 
 
 def run_eda():
-    """Step 4: Exploratory Data Analysis"""
+    """eda"""
     print("\n" + "="*60)
     print("STEP 4: EXPLORATORY DATA ANALYSIS")
     print("="*60)
@@ -92,13 +82,13 @@ def run_eda():
     analyzer = EDAAnalyzer()
     summary = analyzer.perform_full_eda()
     
-    print("✓ EDA complete!")
+    print("EDA complete!")
     print(f"  - {len(list(Path('outputs/figures').glob('*.png')))} visualizations created")
     print(f"  - Statistical summary saved")
 
 
 def run_neo4j_loading():
-    """Step 5: Load data into Neo4j"""
+    """Neo4j"""
     print("\n" + "="*60)
     print("STEP 5: NEO4J DATABASE LOADING")
     print("="*60)
@@ -106,13 +96,13 @@ def run_neo4j_loading():
     loader = Neo4jLoader()
     try:
         loader.load_all_data()
-        print("✓ Data loaded into Neo4j successfully!")
+        print("Data loaded into Neo4j successfully!")
     finally:
         loader.close()
 
 
 def run_simple_queries():
-    """Step 6: Run simple queries"""
+    """simple queries"""
     print("\n" + "="*60)
     print("STEP 6: SIMPLE QUERIES")
     print("="*60)
@@ -120,14 +110,14 @@ def run_simple_queries():
     queries = SimpleQueries()
     try:
         results = queries.run_all_simple_queries()
-        print("✓ All simple queries executed!")
+        print(" All simple queries executed!")
         print(f"  - {len(results)} query results saved")
     finally:
         queries.close()
 
 
 def run_complex_queries():
-    """Step 7: Run complex queries"""
+    """complex queries"""
     print("\n" + "="*60)
     print("STEP 7: COMPLEX QUERIES (GRAPH ALGORITHMS)")
     print("="*60)
@@ -145,7 +135,7 @@ def run_complex_queries():
 
 
 def run_visualizations():
-    """Step 8: Create visualizations"""
+    """Create visualizations"""
     print("\n" + "="*60)
     print("STEP 8: VISUALIZATION GENERATION")
     print("="*60)
@@ -153,7 +143,7 @@ def run_visualizations():
     visualizer = GraphVisualizer()
     try:
         visualizer.create_all_visualizations()
-        print("✓ All visualizations created!")
+        print("All visualizations created!")
         print(f"  - Interactive network graphs")
         print(f"  - Statistical plots")
         print(f"  - Community visualizations")
@@ -186,7 +176,7 @@ def run_full_pipeline():
         except Exception as e:
             logger.error(f"Error in {step_name}: {e}", exc_info=True)
             print(f"\n✗ Error in {step_name}: {e}")
-            print("Pipeline stopped. Check pipeline.log for details.")
+            print("Pipeline stopped")
             return False
     
     print("\n" + "="*60)
@@ -204,23 +194,10 @@ def run_full_pipeline():
 
 
 def main():
-    """Main entry point"""
     parser = argparse.ArgumentParser(
         description='Reddit Graph Analytics Platform',
         formatter_class=argparse.RawDescriptionHelpFormatter,
-        epilog="""
-Examples:
-  # Run full pipeline
-  python main.py --all
-
-  # Run specific steps
-  python main.py --collect
-  python main.py --eda
-  python main.py --queries
-  
-  # Run from Neo4j loading onwards (if data already collected)
-  python main.py --neo4j --queries --viz
-        """
+        epilog=""" """
     )
     
     parser.add_argument('--all', action='store_true', help='Run complete pipeline')
@@ -236,7 +213,6 @@ Examples:
     
     args = parser.parse_args()
     
-    # If no arguments, show help
     if len(sys.argv) == 1:
         parser.print_help()
         return
@@ -273,7 +249,7 @@ Examples:
     if args.viz:
         run_visualizations()
     
-    print("\n✓ Requested operations complete!")
+    print("\n Requested operations complete!")
 
 
 if __name__ == '__main__':

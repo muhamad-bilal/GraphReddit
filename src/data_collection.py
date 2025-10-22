@@ -1,7 +1,4 @@
-"""
-Real-time Reddit Data Collection using PRAW
-Streams posts and comments from specified subreddits
-"""
+
 
 import praw
 import json
@@ -17,10 +14,8 @@ logger = logging.getLogger(__name__)
 
 
 class RedditCollector:
-    """Collects real-time data from Reddit using PRAW"""
     
     def __init__(self, config_path='config/config.yaml'):
-        """Initialize Reddit API connection"""
         with open(config_path, 'r') as f:
             self.config = yaml.safe_load(f)
         
@@ -37,24 +32,13 @@ class RedditCollector:
         logger.info(f"Reddit collector initialized for subreddits: {self.subreddits}")
     
     def collect_posts(self, subreddit_name, limit=1000, time_filter='day'):
-        """
-        Collect posts from a subreddit
-        
-        Args:
-            subreddit_name: Name of subreddit
-            limit: Maximum number of posts to collect
-            time_filter: Time filter (hour, day, week, month, year, all)
-        
-        Returns:
-            List of post dictionaries
-        """
+     
         subreddit = self.reddit.subreddit(subreddit_name)
         posts = []
         
         logger.info(f"Collecting posts from r/{subreddit_name}...")
         
         try:
-            # Collect from multiple sources for diversity
             sources = [
                 ('hot', subreddit.hot(limit=limit//3)),
                 ('new', subreddit.new(limit=limit//3)),
@@ -91,16 +75,7 @@ class RedditCollector:
             return posts
     
     def collect_comments(self, post_id, limit=100):
-        """
-        Collect comments from a specific post
-        
-        Args:
-            post_id: Reddit post ID
-            limit: Maximum number of comments to collect
-        
-        Returns:
-            List of comment dictionaries
-        """
+     
         try:
             submission = self.reddit.submission(id=post_id)
             submission.comments.replace_more(limit=0)  # Remove MoreComments objects
@@ -137,15 +112,7 @@ class RedditCollector:
             return []
     
     def collect_user_info(self, username):
-        """
-        Collect user information
-        
-        Args:
-            username: Reddit username
-        
-        Returns:
-            User info dictionary
-        """
+     
         try:
             if username in ['[deleted]', '[removed]', None]:
                 return None
@@ -171,12 +138,7 @@ class RedditCollector:
             return None
     
     def stream_subreddit_data(self, duration_hours=24):
-        """
-        Stream data from subreddits over a period of time
-        
-        Args:
-            duration_hours: How long to collect data (in hours)
-        """
+      
         end_time = datetime.now() + timedelta(hours=duration_hours)
         check_interval = self.config['collection']['check_interval_seconds']
         
@@ -236,10 +198,7 @@ class RedditCollector:
         return all_data
     
     def collect_batch_data(self):
-        """
-        Collect a batch of data from all configured subreddits
-        (Alternative to streaming for faster data collection)
-        """
+       
         logger.info("Starting batch data collection...")
         
         all_data = {
@@ -296,7 +255,6 @@ class RedditCollector:
         return all_data
     
     def save_data(self, data, checkpoint=False):
-        """Save collected data to JSON files"""
         timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
         
         if checkpoint:
@@ -318,11 +276,9 @@ class RedditCollector:
 
 
 def main():
-    """Main function to run data collection"""
     collector = RedditCollector()
     
-    # Use batch collection for faster results
-    # For real streaming, use: collector.stream_subreddit_data(duration_hours=24)
+   
     collector.collect_batch_data()
 
 

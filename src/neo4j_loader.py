@@ -1,8 +1,3 @@
-"""
-Neo4j Graph Database Loader
-Creates graph schema and loads Reddit data into Neo4j
-"""
-
 import pandas as pd
 from neo4j import GraphDatabase
 import yaml
@@ -16,10 +11,8 @@ logger = logging.getLogger(__name__)
 
 
 class Neo4jLoader:
-    """Loads Reddit data into Neo4j graph database"""
     
     def __init__(self, config_path='config/config.yaml', processed_data_dir='data/processed'):
-        """Initialize Neo4j connection"""
         with open(config_path, 'r') as f:
             config = yaml.safe_load(f)
         
@@ -33,12 +26,10 @@ class Neo4jLoader:
         logger.info(f"Connected to Neo4j at {self.uri}")
     
     def close(self):
-        """Close Neo4j connection"""
         self.driver.close()
         logger.info("Neo4j connection closed")
     
     def clear_database(self):
-        """Clear all nodes and relationships from the database"""
         logger.info("Clearing database...")
         
         with self.driver.session() as session:
@@ -47,7 +38,6 @@ class Neo4jLoader:
         logger.info("Database cleared")
     
     def create_indexes(self):
-        """Create indexes for better query performance"""
         logger.info("Creating indexes...")
         
         with self.driver.session() as session:
@@ -73,12 +63,7 @@ class Neo4jLoader:
         logger.info("Indexes created")
     
     def load_users(self, users_df):
-        """
-        Load users as nodes
-        
-        Args:
-            users_df: Users DataFrame
-        """
+     
         logger.info(f"Loading {len(users_df)} users...")
         
         with self.driver.session() as session:
@@ -105,12 +90,7 @@ class Neo4jLoader:
         logger.info("Users loaded")
     
     def load_subreddits(self, subreddits_df):
-        """
-        Load subreddits as nodes
-        
-        Args:
-            subreddits_df: Subreddits DataFrame
-        """
+      
         logger.info(f"Loading {len(subreddits_df)} subreddits...")
         
         with self.driver.session() as session:
@@ -125,13 +105,7 @@ class Neo4jLoader:
         logger.info("Subreddits loaded")
     
     def load_posts(self, posts_df, batch_size=100):
-        """
-        Load posts as nodes and create relationships
-        
-        Args:
-            posts_df: Posts DataFrame
-            batch_size: Number of posts to load per batch
-        """
+    
         logger.info(f"Loading {len(posts_df)} posts...")
         
         with self.driver.session() as session:
@@ -139,7 +113,6 @@ class Neo4jLoader:
                 batch = posts_df.iloc[i:i+batch_size]
                 
                 for _, post in batch.iterrows():
-                    # Create post node
                     session.run("""
                         MERGE (p:Post {id: $id})
                         SET p.title = $title,
@@ -158,21 +131,18 @@ class Neo4jLoader:
                             p.engagement_level = $engagement_level
                     """, **post.to_dict())
                     
-                    # Create relationship: User -> Post
                     session.run("""
                         MATCH (u:User {username: $author})
                         MATCH (p:Post {id: $id})
                         MERGE (u)-[:POSTED {timestamp: $created_utc}]->(p)
                     """, author=post['author'], id=post['id'], created_utc=post['created_utc'])
                     
-                    # Create relationship: Post -> Subreddit
                     session.run("""
                         MATCH (p:Post {id: $id})
                         MATCH (s:Subreddit {name: $subreddit})
                         MERGE (p)-[:IN_SUBREDDIT]->(s)
                     """, id=post['id'], subreddit=post['subreddit'])
                     
-                    # Create relationship: User -> Subreddit (active in)
                     session.run("""
                         MATCH (u:User {username: $author})
                         MATCH (s:Subreddit {name: $subreddit})
@@ -184,13 +154,7 @@ class Neo4jLoader:
         logger.info("Posts loaded")
     
     def load_comments(self, comments_df, batch_size=100):
-        """
-        Load comments as nodes and create relationships
-        
-        Args:
-            comments_df: Comments DataFrame
-            batch_size: Number of comments to load per batch
-        """
+    
         logger.info(f"Loading {len(comments_df)} comments...")
         
         with self.driver.session() as session:
@@ -198,7 +162,6 @@ class Neo4jLoader:
                 batch = comments_df.iloc[i:i+batch_size]
                 
                 for _, comment in batch.iterrows():
-                    # Create comment node
                     session.run("""
                         MERGE (c:Comment {id: $id})
                         SET c.text = $text,
@@ -212,7 +175,6 @@ class Neo4jLoader:
                             c.sentiment_label = $sentiment_label
                     """, **comment.to_dict())
                     
-                    # Create relationship: User -> Comment
                     session.run("""
                         MATCH (u:User {username: $author})
                         MATCH (c:Comment {id: $id})
@@ -232,7 +194,6 @@ class Neo4jLoader:
                         """, comment_id=comment['id'], post_id=post_id, created_utc=comment['created_utc'])
                     else:
                         # Comment replies to another comment
-                        # Extract parent comment ID (remove 't1_' prefix if present)
                         parent_comment_id = parent_id.replace('t1_', '').replace('t3_', '')
                         
                         session.run("""
@@ -245,13 +206,7 @@ class Neo4jLoader:
         logger.info("Comments loaded")
     
     def create_mention_relationships(self, posts_df, comments_df):
-        """
-        Create user mention relationships
-        
-        Args:
-            posts_df: Posts DataFrame
-            comments_df: Comments DataFrame
-        """
+     
         logger.info("Creating user mention relationships...")
         
         with self.driver.session() as session:
@@ -270,7 +225,6 @@ class Neo4jLoader:
                     except:
                         pass
             
-            # Mentions in comments
             for _, comment in tqdm(comments_df.iterrows(), total=len(comments_df), desc="Comment mentions"):
                 if pd.notna(comment.get('mentions')) and comment['mentions']:
                     try:
@@ -288,9 +242,7 @@ class Neo4jLoader:
         logger.info("Mention relationships created")
     
     def load_all_data(self):
-        """
-        Load all data into Neo4j
-        """
+       
         logger.info("Starting data load into Neo4j...")
         
         # Load preprocessed data
@@ -320,7 +272,6 @@ class Neo4jLoader:
         self.print_database_summary()
     
     def print_database_summary(self):
-        """Print database statistics"""
         logger.info("Database Summary:")
         
         with self.driver.session() as session:
@@ -346,7 +297,6 @@ class Neo4jLoader:
 
 
 def main():
-    """Main function"""
     loader = Neo4jLoader()
     
     try:

@@ -1,8 +1,3 @@
-"""
-Visualization Module
-Creates network graphs and statistical visualizations of query results
-"""
-
 import pandas as pd
 import numpy as np
 import networkx as nx
@@ -22,10 +17,8 @@ sns.set_style("whitegrid")
 
 
 class GraphVisualizer:
-    """Creates visualizations for graph data and query results"""
     
     def __init__(self, config_path='config/config.yaml'):
-        """Initialize visualizer"""
         with open(config_path, 'r') as f:
             config = yaml.safe_load(f)
         
@@ -45,12 +38,7 @@ class GraphVisualizer:
         self.driver.close()
     
     def create_user_network_graph(self, limit=50):
-        """
-        Create interactive network graph of users and their interactions
-        
-        Args:
-            limit: Number of top users to include
-        """
+       
         logger.info("Creating user interaction network graph...")
         
         # Get user interaction data
@@ -130,18 +118,15 @@ class GraphVisualizer:
             logger.warning("No cross-subreddit connections found")
             return
         
-        # Create network
         net = Network(height='800px', width='100%', bgcolor='#ffffff', font_color='black')
         net.barnes_hut()
         
-        # Add nodes and edges
         subreddits = set()
         for conn in connections:
             sub1 = conn['subreddit1']
             sub2 = conn['subreddit2']
             weight = conn['shared_users']
             
-            # Add nodes
             if sub1 not in subreddits:
                 net.add_node(sub1, label=f"r/{sub1}", size=30, color='#FF5722')
                 subreddits.add(sub1)
@@ -150,24 +135,16 @@ class GraphVisualizer:
                 net.add_node(sub2, label=f"r/{sub2}", size=30, color='#FF9800')
                 subreddits.add(sub2)
             
-            # Add edge
             net.add_edge(sub1, sub2, value=weight, title=f"{weight} shared users")
         
-        # Save
         output_path = str(self.figures_dir / 'network_subreddit_connections.html')
         net.save_graph(output_path)
         logger.info(f"Subreddit network graph saved to {output_path}")
     
     def create_comment_thread_tree(self, post_id):
-        """
-        Create tree visualization of comment thread
-        
-        Args:
-            post_id: ID of post to visualize
-        """
+       
         logger.info(f"Creating comment thread tree for post {post_id}...")
         
-        # Get comment thread data
         query = """
         MATCH (p:Post {id: $post_id})
         OPTIONAL MATCH (c:Comment)-[:REPLIES_TO*]->(p)
@@ -202,11 +179,9 @@ class GraphVisualizer:
         }
         """)
         
-        # Add post node
         post_title = data[0]['post_title'] if data[0]['post_title'] else 'Post'
         net.add_node('post', label='POST', size=40, color='#E91E63', title=post_title)
         
-        # Add comment nodes
         for item in data:
             if item['comment_id']:
                 comment_id = item['comment_id']
@@ -238,7 +213,6 @@ class GraphVisualizer:
         """
         logger.info("Creating user influence heatmap...")
         
-        # Load influence data
         influence_file = self.results_dir / 'complex_query_1_user_influence.csv'
         if not influence_file.exists():
             logger.warning("Influence data not found. Run complex queries first.")
@@ -246,7 +220,6 @@ class GraphVisualizer:
         
         df = pd.read_csv(influence_file)
         
-        # Create figure
         fig, axes = plt.subplots(2, 2, figsize=(16, 12))
         
         # 1. Top users bar chart

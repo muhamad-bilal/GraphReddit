@@ -1,14 +1,10 @@
-# Reddit Graph Analytics Platform (a.k.a. My Descent into Data-Driven Madness) 
+# GraphReddit
 
-An overly ambitious attempt at fashioning a so-called "big data analytics platform" that guzzles Reddit's firehose in real-time, transmutes it into a tangled graph in Neo4j, and then proceeds to philosophically ponder (via algorithms) who yells loudest on the Internet.
+who yells loudest on the Internet?
 
 Or, more soberly: a graph-based data pipeline that ingests Reddit content, models it as a proper network, performs various graph-theoretic incantations (PageRank, community detection, sentiment diffusion, the works), and then spits out plots and interactive visualizations that almost make it seem like I knew what I was doing.
 
-## 🎯 What This Thing Actually Does
-
-At its core, the project is a Frankenstein's monster of data engineering, text processing, and graph analysis — stitched together with an unhealthy amount of caffeine and questionable design decisions.
-
-It:
+## What 
 
 - Streams live Reddit data (posts, comments, users) through PRAW, occasionally screaming at API rate limits.
 - Models everything as a graph in Neo4j, because relational databases are for people who don't believe in chaos.
@@ -42,7 +38,7 @@ Streams Reddit posts and comments like a man possessed, gracefully handling dele
 ### Sentiment & Feature Engineering
 Text gets funneled through VADER, engagement metrics are computed, and users are sorted into categories like lurkers, power users, and suspected bots. (The bots always win.)
 
-### Graph Schema (My Magnum Opus of Overthinking)
+### Graph Schema
 
 **Nodes:**
 - **User**: karma, age, sentiment, etc.
@@ -75,7 +71,7 @@ Because no data project is complete without pretty pictures:
 - Viral cascade plots for posts that went places
 - Community structures that look suspiciously like spiderwebs spun by caffeine molecules
 
-##  Technical Notes (a.k.a. What I Broke and Then Fixed)
+##  Technical Notes 
 
 - Python 3.8+ with more dependencies than a modern web app
 - Neo4j (which, shockingly, behaved itself)

@@ -1,7 +1,4 @@
-"""
-Simple Cypher Queries for Neo4j
-Demonstrates basic graph database queries
-"""
+
 
 from neo4j import GraphDatabase
 import yaml
@@ -15,10 +12,8 @@ logger = logging.getLogger(__name__)
 
 
 class SimpleQueries:
-    """Simple Neo4j queries"""
     
     def __init__(self, config_path='config/config.yaml'):
-        """Initialize Neo4j connection"""
         with open(config_path, 'r') as f:
             config = yaml.safe_load(f)
         
@@ -33,7 +28,6 @@ class SimpleQueries:
         logger.info("Connected to Neo4j for simple queries")
     
     def close(self):
-        """Close Neo4j connection"""
         self.driver.close()
     
     def query_1_top_active_users(self, limit=10):

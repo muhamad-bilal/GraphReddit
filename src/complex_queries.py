@@ -1,7 +1,4 @@
-"""
-Complex Cypher Queries for Neo4j
-Advanced graph algorithms and analytics
-"""
+
 
 from neo4j import GraphDatabase
 import yaml
@@ -15,10 +12,8 @@ logger = logging.getLogger(__name__)
 
 
 class ComplexQueries:
-    """Complex Neo4j queries using graph algorithms"""
     
     def __init__(self, config_path='config/config.yaml'):
-        """Initialize Neo4j connection"""
         with open(config_path, 'r') as f:
             config = yaml.safe_load(f)
         
@@ -33,19 +28,12 @@ class ComplexQueries:
         logger.info("Connected to Neo4j for complex queries")
     
     def close(self):
-        """Close Neo4j connection"""
         self.driver.close()
     
     def query_1_user_influence_pagerank(self, limit=20):
         """
         Complex Query 1: Calculate PageRank to identify influential users
         Uses the network of user interactions (posts, comments, mentions)
-        
-        Args:
-            limit: Number of top influential users to return
-        
-        Returns:
-            DataFrame with influential users and their PageRank scores
         """
         logger.info("Complex Query 1: Calculating user influence (PageRank)...")
         
@@ -85,11 +73,6 @@ class ComplexQueries:
         Complex Query 2: Find deepest comment chains and participation patterns
         Identifies the most engaged discussions
         
-        Args:
-            limit: Number of deepest threads to return
-        
-        Returns:
-            DataFrame with deepest conversation threads
         """
         logger.info("Complex Query 2: Finding deepest conversation threads...")
         
@@ -122,12 +105,6 @@ class ComplexQueries:
         """
         Complex Query 3: Identify users who bridge multiple communities
         Finds users active in multiple subreddits
-        
-        Args:
-            min_subreddits: Minimum number of subreddits to qualify
-        
-        Returns:
-            DataFrame with cross-subreddit users
         """
         logger.info("Complex Query 3: Finding cross-subreddit bridge users...")
         
@@ -156,11 +133,6 @@ class ComplexQueries:
         Complex Query 4: Track how sentiment flows through comment threads
         Analyzes sentiment changes in conversation chains
         
-        Args:
-            limit: Number of threads to analyze
-        
-        Returns:
-            DataFrame showing sentiment propagation patterns
         """
         logger.info("Complex Query 4: Analyzing sentiment propagation...")
         
@@ -194,12 +166,6 @@ class ComplexQueries:
         Complex Query 5: Identify posts that triggered viral comment chains
         Information cascade detection
         
-        Args:
-            min_comments: Minimum number of comments to qualify as viral
-            limit: Number of viral posts to return
-        
-        Returns:
-            DataFrame with viral posts and cascade metrics
         """
         logger.info("Complex Query 5: Identifying viral posts (information cascades)...")
         
@@ -237,11 +203,6 @@ class ComplexQueries:
         Complex Query 6: Find users with similar interaction patterns
         Based on shared subreddits and activity levels
         
-        Args:
-            limit: Number of user pairs to return
-        
-        Returns:
-            DataFrame with similar user pairs
         """
         logger.info("Complex Query 6: Finding users with similar interaction patterns...")
         
@@ -273,8 +234,6 @@ class ComplexQueries:
         Complex Query 7: Analyze how discussions evolve over time
         Temporal patterns in posts and engagement
         
-        Returns:
-            DataFrame with temporal patterns
         """
         logger.info("Complex Query 7: Analyzing temporal activity patterns...")
         
@@ -317,11 +276,6 @@ class ComplexQueries:
         Complex Query 8: Detect echo chambers / isolated user groups
         Groups of users with high internal connectivity
         
-        Args:
-            limit: Number of communities to return
-        
-        Returns:
-            DataFrame with community information
         """
         logger.info("Complex Query 8: Detecting community clusters...")
         
@@ -355,11 +309,6 @@ class ComplexQueries:
         """
         Complex Query 9: Analyze user-to-user interaction networks through comments
         
-        Args:
-            min_interactions: Minimum number of interactions to include
-        
-        Returns:
-            DataFrame with user interaction network
         """
         logger.info("Complex Query 9: Analyzing comment participation networks...")
         
@@ -389,12 +338,6 @@ class ComplexQueries:
         Complex Query 10: Recommend similar posts based on graph structure
         Uses shared users, subreddit, and engagement patterns
         
-        Args:
-            post_id: ID of the reference post
-            limit: Number of recommendations to return
-        
-        Returns:
-            DataFrame with recommended posts
         """
         logger.info(f"Complex Query 10: Finding similar posts to {post_id}...")
         
@@ -434,12 +377,7 @@ class ComplexQueries:
         return df
     
     def run_all_complex_queries(self):
-        """
-        Run all complex queries and save results
-        
-        Returns:
-            Dictionary with all query results
-        """
+       
         logger.info("Running all complex queries...")
         
         results = {}
@@ -529,7 +467,7 @@ class ComplexQueries:
 
 
 def main():
-    """Main function"""
+    
     queries = ComplexQueries()
     
     try:

@@ -1,8 +1,3 @@
-"""
-Data Ingestion and Initial Cleaning Pipeline
-Loads raw Reddit data and performs initial cleaning
-"""
-
 import json
 import re
 from pathlib import Path
@@ -15,7 +10,6 @@ logger = logging.getLogger(__name__)
 
 
 class DataIngestor:
-    """Handles data ingestion and initial cleaning"""
     
     def __init__(self, raw_data_path='data/raw/reddit_data_latest.json'):
         """Initialize data ingestor"""
@@ -24,7 +18,6 @@ class DataIngestor:
         self.processed_dir.mkdir(parents=True, exist_ok=True)
         
     def load_raw_data(self):
-        """Load raw Reddit data from JSON file"""
         logger.info(f"Loading raw data from {self.raw_data_path}")
         
         with open(self.raw_data_path, 'r', encoding='utf-8') as f:
@@ -34,15 +27,7 @@ class DataIngestor:
         return data
     
     def clean_text(self, text):
-        """
-        Clean text data
-        
-        Args:
-            text: Raw text string
-        
-        Returns:
-            Cleaned text string
-        """
+     
         if not text or text in ['[deleted]', '[removed]', None]:
             return ''
         
@@ -61,15 +46,7 @@ class DataIngestor:
         return text
     
     def extract_mentions(self, text):
-        """
-        Extract user mentions from text
-        
-        Args:
-            text: Text to extract mentions from
-        
-        Returns:
-            List of mentioned usernames
-        """
+      
         if not text:
             return []
         
@@ -82,15 +59,7 @@ class DataIngestor:
         return list(set(mentions))  # Remove duplicates
     
     def extract_urls(self, text):
-        """
-        Extract URLs from text
-        
-        Args:
-            text: Text to extract URLs from
-        
-        Returns:
-            List of URLs
-        """
+       
         if not text:
             return []
         
@@ -100,15 +69,7 @@ class DataIngestor:
         return urls
     
     def extract_hashtags(self, text):
-        """
-        Extract hashtags from text
-        
-        Args:
-            text: Text to extract hashtags from
-        
-        Returns:
-            List of hashtags
-        """
+      
         if not text:
             return []
         
@@ -118,15 +79,7 @@ class DataIngestor:
         return hashtags
     
     def normalize_timestamp(self, timestamp):
-        """
-        Normalize Unix timestamp to ISO format
-        
-        Args:
-            timestamp: Unix timestamp
-        
-        Returns:
-            ISO formatted datetime string
-        """
+     
         try:
             dt = datetime.fromtimestamp(float(timestamp))
             return dt.isoformat()
@@ -134,15 +87,7 @@ class DataIngestor:
             return None
     
     def process_posts(self, posts):
-        """
-        Process and clean posts data
-        
-        Args:
-            posts: List of raw post dictionaries
-        
-        Returns:
-            DataFrame with processed posts
-        """
+     
         logger.info("Processing posts...")
         
         processed_posts = []
@@ -190,15 +135,7 @@ class DataIngestor:
         return df
     
     def process_comments(self, comments):
-        """
-        Process and clean comments data
-        
-        Args:
-            comments: List of raw comment dictionaries
-        
-        Returns:
-            DataFrame with processed comments
-        """
+      
         logger.info("Processing comments...")
         
         processed_comments = []
@@ -245,15 +182,7 @@ class DataIngestor:
         return df
     
     def process_users(self, users_dict):
-        """
-        Process users data
-        
-        Args:
-            users_dict: Dictionary of user data
-        
-        Returns:
-            DataFrame with processed users
-        """
+    
         logger.info("Processing users...")
         
         processed_users = []
@@ -289,12 +218,7 @@ class DataIngestor:
         return df
     
     def ingest_and_clean(self):
-        """
-        Main ingestion pipeline
-        
-        Returns:
-            Dictionary with processed DataFrames
-        """
+   
         # Load raw data
         raw_data = self.load_raw_data()
         
@@ -333,7 +257,6 @@ class DataIngestor:
 
 
 def main():
-    """Main function"""
     ingestor = DataIngestor()
     data = ingestor.ingest_and_clean()
     
