@@ -94,4 +94,4 @@ Because no data project is complete without pretty pictures:
 
 This project was a crash course in graph theory, data pipelines, and the unrelenting absurdity of real-world Reddit data. It's polished enough to show off, but messy enough to remind me that good engineering is 50% planning, 50% improvisation, and 10% praying Neo4j doesn't corrupt your graph mid-query.
 
-Made with copious amounts of , mild panic, and a slightly concerning affection for graph structures.
+Made with copious amounts of drugs, mild panic, and a slightly concerning affection for graph structures.
